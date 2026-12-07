@@ -15,6 +15,12 @@ import { PublishersModule } from './publishers/publishers.module.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { ShipmentsModule } from './shipments/shipments.module.js';
+import { RolesService } from './roles/roles.service.js';
+import { RolesController } from './roles/roles.controller.js';
+import { RolesModule } from './roles/roles.module.js';
+import { PermissionsService } from './permissions/permissions.service.js';
+import { PermissionsController } from './permissions/permissions.controller.js';
+import { PermissionsModule } from './permissions/permissions.module.js';
   
 
 @Module({
@@ -67,10 +73,14 @@ import { ShipmentsModule } from './shipments/shipments.module.js';
 
     PaymentsModule,
 
-    ShipmentsModule
+    ShipmentsModule,
+
+    RolesModule,
+
+    PermissionsModule
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, RolesController, PermissionsController],
+  providers: [AppService, RolesService, PermissionsService],
 })
 export class AppModule implements NestModule{
   configure(consumer: MiddlewareConsumer) {
